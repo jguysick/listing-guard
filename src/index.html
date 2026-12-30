@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Listing Guard — check a rental listing for scam signs</title>
+  <meta name="description" content="Listing Guard is a free, private helper that spots common scam signs in rental listings and landlord messages. It runs fully in your browser.">
+  <meta name="theme-color" content="#174a3c">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%23174a3c'/%3E%3Cpath d='M24 9 36 14v10c0 8-5 13-12 16-7-3-12-8-12-16V14L24 9Z' fill='%23fffdf7'/%3E%3Cpath d='M20 24.5a4 4 0 1 1 8 0c0 1.5-.8 2.8-2 3.5V32h-4v-4c-1.2-.7-2-2-2-3.5Z' fill='%23174a3c'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./engine.js" defer></script>
+  <script src="./rules.js" defer></script>
+  <script src="./samples.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#checker">Skip to the checker</a>
+
+  <div class="topline">
+    <div class="wrap topline__inner">
+      <span>Accidental Competence Studios</span>
+      <span class="topline__sep" aria-hidden="true"></span>
+      <span>Free renter's helper</span>
+    </div>
+  </div>
+
+  <header class="masthead wrap" id="top">
+    <a class="brand" href="#top" aria-label="Listing Guard, back to the top">
+      <svg class="brand__mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+        <rect width="48" height="48" rx="12" fill="#174a3c"/>
+        <path d="M24 8.5 36.5 13.5v10.2c0 8.2-5.1 13.6-12.5 16.3-7.4-2.7-12.5-8.1-12.5-16.3V13.5L24 8.5Z" fill="#fffdf7"/>
+        <path d="M20 24.2a4 4 0 1 1 8 0c0 1.5-.8 2.8-2 3.5v4.1h-4v-4.1c-1.2-.7-2-2-2-3.5Z" fill="#174a3c"/>
+      </svg>
+      <span class="brand__text">
+        <strong>Listing Guard</strong>
+        <small>by Accidental Competence Studios</small>
+      </span>
+    </a>
+    <p class="masthead__tag">No account. No upload. No charge.</p>
+  </header>
+
+  <main>
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero__copy">
+        <p class="eyebrow"><span class="eyebrow__rule" aria-hidden="true"></span>Rental scam checker</p>
+        <h1 id="hero-title">Read the message <em>before</em> you send the money.</h1>
+        <p class="hero__lede">Paste a rental listing, an email, or a landlord's text. Listing Guard marks common scam signs in plain words, and shows you the exact lines that set it off.</p>
+        <ul class="trust" aria-label="Good to know">
+          <li>
+            <span class="trust__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            </span>
+            <span><strong>Stays on your device.</strong> Nothing you paste is sent anywhere.</span>
+          </li>
+          <li>
+            <span class="trust__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c1-4 4-6 7.5-6s6.5 2 7.5 6"/></svg>
+            </span>
+            <span><strong>No account. No cost.</strong> Open it, use it, close it.</span>
+          </li>
+          <li>
+            <span class="trust__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false"><path d="M12 3 19 6v5c0 4.5-2.8 7.7-7 9.5C7.8 18.7 5 15.5 5 11V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+            </span>
+            <span><strong>A helper, not proof.</strong> It cannot check the owner or the home.</span>
+          </li>
+        </ul>
+      </div>
+
+      <aside class="hero__note" aria-label="A quick word from Accidental Competence Studios">
+        <p class="hero__note-label">A quick word</p>
+        <p class="hero__note-big">If someone wants money before you see the home, slow down.</p>
+        <p class="hero__note-small">That one rule stops most rental scams. Listing Guard helps you spot the rest.</p>
+        <p class="hero__note-sign">— Accidental Competence Studios</p>
+      </aside>
+    </section>
+
+    <section class="checker wrap" id="checker" aria-labelledby="checker-title">
+      <div class="checker__head">
+        <h2 id="checker-title">Check a listing or message</h2>
+        <p>One paste. One press. No sign-up.</p>
+      </div>
+
+      <noscript>
+        <p class="noscript">Listing Guard needs JavaScript to check the text. Turn it on in your browser, then reload this page.</p>
+      </noscript>
+
+      <div class="tool-grid">
+        <section class="input-card" aria-labelledby="input-title">
+          <div class="card-step">
+            <span class="step-number" aria-hidden="true">1</span>
+            <h3 class="card-step__title" id="input-title">Paste the listing or message</h3>
+          </div>
+
+          <label class="sr-only" for="listing-input">Rental listing or landlord message</label>
+          <textarea id="listing-input" name="listing" rows="10" maxlength="12000" spellcheck="false" autocomplete="off" placeholder="Paste the full text here. Include the greeting, the price, and any payment or contact details." aria-describedby="input-hint input-error"></textarea>
+
+          <div class="input-meta">
+            <span id="input-hint">Your text stays in this browser.</span>
+            <span id="char-count">0 / 12,000</span>
+          </div>
+
+          <p class="form-error" id="input-error" role="alert" hidden></p>
+
+          <div class="samples">
+            <p class="samples__label" id="samples-label">No message handy? Load a sample:</p>
+            <div class="samples__buttons" id="sample-buttons" role="group" aria-labelledby="samples-label"></div>
+          </div>
+
+          <div class="actions">
+            <button class="button button--primary" id="analyze-button" type="button">
+              <span>Check for scam signs</span>
+              <svg class="button__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+            </button>
+            <button class="button button--quiet" id="clear-button" type="button">Clear</button>
+          </div>
+
+          <p class="input-footnote">Listing Guard is a helper, not legal advice. It cannot prove a listing is safe or a scam.</p>
+        </section>
+
+        <section class="result-card" id="result-panel" aria-label="Your result">
+          <div class="result-empty" id="result-empty">
+            <svg class="empty-art" viewBox="0 0 210 160" aria-hidden="true" focusable="false">
+              <g transform="rotate(-4 96 80)">
+                <rect x="42" y="24" width="112" height="124" rx="10" fill="#fffdf7" stroke="#1f2a27" stroke-width="4"/>
+                <rect x="68" y="15" width="60" height="18" rx="6" fill="#e3a12c" stroke="#1f2a27" stroke-width="4"/>
+                <path d="M62 58h72M62 76h58M62 94h68M62 112h40" stroke="#c8beaa" stroke-width="6" stroke-linecap="round"/>
+                <path d="M64 49h45" stroke="#174a3c" stroke-width="8" stroke-linecap="round"/>
+              </g>
+              <circle cx="145" cy="93" r="31" fill="#f9e8bd" stroke="#1f2a27" stroke-width="5"/>
+              <path d="m168 117 24 24" stroke="#1f2a27" stroke-width="9" stroke-linecap="round"/>
+              <text x="145" y="106" text-anchor="middle" font-family="Georgia, serif" font-size="38" font-weight="700" fill="#963218">?</text>
+              <path d="M24 36 17 29M31 24l-1-10M18 52l-10 1" stroke="#b94728" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+            <p class="eyebrow">Your result</p>
+            <h3 class="result-empty__title">A plain answer, not a verdict.</h3>
+            <p class="result-empty__text">After you press Check, this space shows an overall risk level and each scam sign it found, with the exact line it came from.</p>
+            <ol class="empty-steps">
+              <li><span>1</span>Paste a listing or load a sample.</li>
+              <li><span>2</span>Press <strong>Check for scam signs</strong>.</li>
+              <li><span>3</span>Read the result, then check the home and owner yourself.</li>
+            </ol>
+          </div>
+
+          <div class="result-content" id="result-content" hidden>
+            <div class="risk-banner">
+              <div>
+                <p class="risk-banner__kicker">Overall risk</p>
+                <p class="risk-banner__label" id="result-risk">Low risk</p>
+              </div>
+              <p class="score" aria-label="Risk score"><span id="result-score">0</span><small> / 100</small></p>
+            </div>
+            <div class="meter" id="result-meter" role="progressbar" aria-label="Risk score from 0 to 100" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <span class="meter__fill" id="result-meter-fill"></span>
+            </div>
+
+            <div class="result-body">
+              <p class="risk-summary" id="result-summary"></p>
+
+              <div class="findings-head">
+                <h3 id="result-heading" tabindex="-1">What we found</h3>
+                <span class="count-pill" id="findings-count">0 signs</span>
+              </div>
+
+              <ul class="findings" id="findings-list" aria-label="Scam signs found"></ul>
+
+              <p class="result-reminder"><strong>What this does not tell you:</strong> <span id="result-limits">It checks only the words you pasted. It does not prove a listing is real or fake, and it does not check the owner, the home, or the listing site.</span></p>
+
+              <button class="button button--quiet result-edit" id="edit-button" type="button">Edit the text</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <aside class="limits-note" id="limits-note" aria-label="What this does not tell you">
+        <span class="limits-note__mark" aria-hidden="true">!</span>
+        <p><strong>What this does not tell you:</strong> <span id="limits-text">It checks only the words you pasted. It does not prove a listing is real or fake, and it does not check the owner, the home, or the listing site.</span> <strong data-not-legal>Listing Guard is a helper, not legal advice.</strong></p>
+      </aside>
+    </section>
+
+    <section class="looks wrap" aria-labelledby="looks-title">
+      <div class="looks__intro">
+        <p class="eyebrow"><span class="eyebrow__rule" aria-hidden="true"></span>What it checks</p>
+        <h2 id="looks-title">The scam signs on the list.</h2>
+        <p>Listing Guard compares the words in your message with a list of known rental scam signs. Each sign has a weight. Serious signs raise the risk more.</p>
+      </div>
+      <ul class="rule-list" id="rule-preview" aria-label="Scam signs Listing Guard checks"></ul>
+      <p class="looks__note">No list catches every scam. The list can grow as new tricks show up. If something feels off, ask a person you trust before you pay.</p>
+    </section>
+
+    <section class="advice" aria-labelledby="advice-title">
+      <div class="wrap">
+        <p class="eyebrow eyebrow--light"><span class="eyebrow__rule" aria-hidden="true"></span>If the result worries you</p>
+        <h2 id="advice-title">Three moves that protect you.</h2>
+        <div class="advice-grid">
+          <article class="advice-card">
+            <span class="advice-num" aria-hidden="true">1</span>
+            <h3>See the home first.</h3>
+            <p>Tour it in person or by live video. A recorded video is not enough.</p>
+          </article>
+          <article class="advice-card">
+            <span class="advice-num" aria-hidden="true">2</span>
+            <h3>Check the owner.</h3>
+            <p>Ask for the name on the lease and compare it with public property records. Search the address and the email address.</p>
+          </article>
+          <article class="advice-card">
+            <span class="advice-num" aria-hidden="true">3</span>
+            <h3>Pay only after you sign.</h3>
+            <p>Use a traceable method. Never pay by wire, gift card, or payment app before you have seen the home.</p>
+          </article>
+        </div>
+        <p class="advice__urgent"><strong>Already sent money?</strong> Call your bank or payment app right away. Report the listing to the site where you found it.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <div class="footer__brand">
+        <svg class="brand__mark brand__mark--small" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <rect width="48" height="48" rx="12" fill="#174a3c"/>
+          <path d="M24 8.5 36.5 13.5v10.2c0 8.2-5.1 13.6-12.5 16.3-7.4-2.7-12.5-8.1-12.5-16.3V13.5L24 8.5Z" fill="#fffdf7"/>
+          <path d="M20 24.2a4 4 0 1 1 8 0c0 1.5-.8 2.8-2 3.5v4.1h-4v-4.1c-1.2-.7-2-2-2-3.5Z" fill="#174a3c"/>
+        </svg>
+        <span><strong>Listing Guard</strong><small>by Accidental Competence Studios</small></span>
+      </div>
+      <p class="footer__text">Listing Guard is a free helper from Accidental Competence Studios. It is not legal advice. It checks only the words you paste and cannot prove a listing is safe or a scam.</p>
+      <p class="footer__meta">Version 1.0 · Runs fully in your browser · No accounts, no tracking, no payment</p>
+    </div>
+  </footer>
+
+  <div class="sr-only" id="result-status" role="status" aria-live="polite"></div>
+</body>
+</html>

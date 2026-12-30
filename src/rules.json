@@ -1,0 +1,271 @@
+{
+  "version": "1.0",
+  "updated": "2026-12-30",
+  "scoring": {
+    "max": 100,
+    "cautionAt": 12,
+    "highAt": 40,
+    "strongAt": 24,
+    "mediumAt": 12,
+    "levels": {
+      "low": {
+        "label": "Low risk",
+        "summary": "Few or no common scam signs showed up. That is a good start, not a guarantee."
+      },
+      "caution": {
+        "label": "Caution",
+        "summary": "Some signs need a closer look. Do not send money until you check the home and the person offering it."
+      },
+      "high": {
+        "label": "High risk",
+        "summary": "Strong scam signs are present. Do not send money. Check the home and the owner in another way first."
+      }
+    },
+    "strengthLabels": {
+      "strong": "Strong sign",
+      "medium": "Worth a look",
+      "minor": "Minor sign"
+    }
+  },
+  "limits": {
+    "whatThisDoesNotTellYou": "It checks only the words you pasted. It does not prove a listing is real or fake, and it does not check the owner, the home, or the listing site.",
+    "notLegalAdvice": "Listing Guard is a helper, not legal advice."
+  },
+  "formats": {
+    "email": "[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}",
+    "url": "(?:https?:\\/\\/|www\\.)[^\\s<>\\u201c\\u201d]+"
+  },
+  "rules": [
+    {
+      "id": "wire-gift-card-payment",
+      "title": "Wire or gift-card payment",
+      "category": "Money",
+      "weight": 40,
+      "patterns": [
+        "\\bwire\\b",
+        "\\bwestern union\\b",
+        "\\bmoney ?gram\\b",
+        "\\bgift ?cards?\\b",
+        "\\b(?:itunes|amazon|steam|google play|vanilla|visa|target|walmart) (?:gift )?cards?\\b",
+        "\\b(?:green dot|money ?pak|vanilla card)\\b",
+        "\\b(?:zelle|venmo|cash ?app)\\b",
+        "\\bbank transfer\\b"
+      ],
+      "reason": "Scammers ask for wire transfers, gift cards, or payment apps because that money is hard to trace and hard to get back.",
+      "tip": "Do not send money this way. Use a traceable payment method after you view the home and sign a lease."
+    },
+    {
+      "id": "deposit-before-viewing",
+      "title": "Money before you see the home",
+      "category": "Money",
+      "weight": 24,
+      "patterns": [
+        "\\b(?:deposit|holding fee|application fee|first month'?s rent|security deposit|reservation fee)\\b.{0,80}\\b(?:before (?:you )?(?:view|see|visit|tour|meet)|to (?:hold|reserve|secure)|without (?:a )?viewing|in advance|up ?front)\\b",
+        "\\bbefore (?:you )?(?:view|see|visit|tour)(?:ing|s)?\\b.{0,80}\\b(?:deposit|fee|payment|rent)\\b",
+        "\\b(?:pay|send|transfer|wire)\\b.{0,40}\\b(?:to (?:hold|reserve|secure)|to lock (?:it|the place) in)\\b",
+        "\\b(?:reserve|hold|secure|lock (?:it|the place) in)\\b.{0,50}\\b(?:deposit|fee|payment|rent)\\b",
+        "\\b(?:can'?t|cannot|unable to|won'?t) (?:show|let you (?:see|view)|meet).{0,80}\\b(?:until|before|after)\\b.{0,40}\\b(?:deposit|payment|fee|rent)\\b",
+        "\\b(?:keys?|access).{0,40}\\b(?:after|once|when)\\b.{0,40}\\b(?:payment|deposit|rent|transfer)\\b",
+        "\\bdeposit first\\b"
+      ],
+      "reason": "A real landlord lets you see the home before you pay a deposit or holding fee.",
+      "tip": "View the home in person or by live video first. Pay nothing until you have a signed lease and a verified owner."
+    },
+    {
+      "id": "phone-code-request",
+      "title": "Asks for a code from your phone",
+      "category": "Identity",
+      "weight": 28,
+      "patterns": [
+        "\\b(?:send|share|give|tell|read|reply with|text me|forward)\\b.{0,50}\\b(?:verification|security|confirmation|one[- ]time|six[- ]digit|two[- ]factor|2fa|login)?\\s*code\\b",
+        "\\b(?:verification|security|one[- ]time|six[- ]digit|two[- ]factor|2fa|login)\\s+code\\b",
+        "\\bcode\\b.{0,40}\\b(?:sent|texted|delivered|comes?)\\b.{0,30}\\b(?:phone|mobile|cell|text)\\b",
+        "\\b(?:otp|passcode)\\b",
+        "\\bforward\\b.{0,40}\\b(?:text|message|code)\\b"
+      ],
+      "reason": "A code sent to your phone is private, and a real landlord never needs it.",
+      "tip": "Do not share the code. Contact the listing site or your bank directly if someone asks."
+    },
+    {
+      "id": "landlord-out-of-country",
+      "title": "Out of town, or cannot show the home",
+      "category": "Identity",
+      "weight": 16,
+      "patterns": [
+        "\\bout of (?:the )?(?:country|state|town|area)\\b",
+        "\\b(?:overseas|abroad)\\b",
+        "\\b(?:working|stationed|deployed|living|staying|traveling|travelling) (?:far away|away|out of|over|in another)\\b",
+        "\\b(?:on|for) (?:a )?(?:mission|mission trip|military deployment|deployment)\\b",
+        "\\b(?:military )?deployed\\b",
+        "\\b(?:can'?t|cannot|unable to|won'?t) (?:show|let you (?:see|view|in)|meet you|meet in person|visit|come by|be there in person)\\b",
+        "\\bkeys?\\b.{0,40}\\b(?:mailed|shipped|sent|couriered|courier|fedex|ups)\\b",
+        "\\b(?:mail|ship|send|courier)\\b.{0,30}\\bkeys?\\b"
+      ],
+      "reason": "Scammers often say they are out of town or out of the country so they do not have to meet you or show the home.",
+      "tip": "Ask for a live video walkthrough and meet the owner or a local agent in person before paying."
+    },
+    {
+      "id": "too-good-price",
+      "title": "Too-good price or easy approval",
+      "category": "The offer",
+      "weight": 14,
+      "patterns": [
+        "\\b(?:well|far|way|much) below (?:the )?market\\b",
+        "\\bbelow market (?:value|rent|price|rate)\\b",
+        "\\b(?:no|without) (?:a )?(?:credit|background|employment|income) (?:check|checks|verification)\\b",
+        "\\bguaranteed (?:approval|acceptance|to be approved)\\b",
+        "\\b(?:everyone|anyone) (?:is )?(?:approved|qualifies|accepted)\\b",
+        "\\bcheapest (?:rent|place|apartment|rental|house) in\\b"
+      ],
+      "reason": "A price well below the local market, or no credit check, is bait scammers use to make a cheap offer look like your only chance.",
+      "tip": "Compare the rent with other homes in the same area. Ask why the price is so low before you share information."
+    },
+    {
+      "id": "pressure-to-decide",
+      "title": "Pressure to decide fast",
+      "category": "Pressure",
+      "weight": 14,
+      "patterns": [
+        "\\b(?:act|decide|apply|book|move|pay|send|wire|reserve|commit)\\b.{0,30}\\b(?:now|today|tonight|immediately|right away|asap|right now)\\b",
+        "\\b(?:today|tonight|this week|this weekend) only\\b",
+        "\\b(?:offer|price|deal|discount|listing|home|apartment|place) (?:expires|ends|is gone|will be gone|won'?t last)\\b",
+        "\\b(?:expires?|ends?) (?:today|tonight|tomorrow|soon|in \\d+ (?:hours?|days?))\\b",
+        "\\b(?:first come,? first served|no time to waste|don'?t miss out|last chance|limited time|hurry)\\b",
+        "\\b(?:several|many|other|a lot of) (?:other )?(?:applicants|renters|people|tenants|couples)\\b.{0,60}\\b(?:interested|waiting|ready|lined up|tour|see|view|apply|pay)\\b",
+        "\\b(?:need|needs|must|have) (?:a )?(?:decision|answer|deposit|payment|rent).{0,20}\\b(?:today|now|tonight|within \\d+ (?:hours?|minutes?)|by tomorrow)\\b"
+      ],
+      "reason": "Urgent language is used to rush you past the checks you would normally do.",
+      "tip": "Take your time. A real landlord will not mind you checking the home and the lease first."
+    },
+    {
+      "id": "different-payee",
+      "title": "Payment goes to a different name",
+      "category": "Money",
+      "weight": 16,
+      "patterns": [
+        "\\b(?:pay|send|wire|transfer|make (?:the )?payment)\\b.{0,70}\\b(?:assistant|agent|friend|relative|wife|husband|son|daughter|lawyer|attorney|accountant|property manager)\\b.{0,40}\\b(?:account|name|bank|receive|collect)\\b",
+        "\\b(?:bank )?account\\b.{0,50}\\bin (?:her|his|their|someone else'?s|another person'?s) name\\b",
+        "\\b(?:payment|deposit|rent)\\b.{0,40}\\b(?:in|to) (?:her|his|their|a different|another) name\\b",
+        "\\b(?:account|payee) name (?:is|should be) different\\b",
+        "\\b(?:do not|don'?t) (?:put|use) my name\\b"
+      ],
+      "reason": "The payment goes to someone other than the person you think owns the home, which makes it easier for a scammer to hide.",
+      "tip": "Ask for the owner's full name and compare it with the lease and the property records before you pay."
+    },
+    {
+      "id": "non-listing-link",
+      "title": "Link to a site that is not a listing service",
+      "category": "Links",
+      "weight": 12,
+      "kind": "link-check",
+      "patterns": [],
+      "allowedDomains": [
+        "zillow.com",
+        "apartments.com",
+        "realtor.com",
+        "rent.com",
+        "rentcafe.com",
+        "hotpads.com",
+        "trulia.com",
+        "redfin.com",
+        "homes.com",
+        "craigslist.org",
+        "facebook.com",
+        "nextdoor.com",
+        "padmapper.com",
+        "rentler.com",
+        "apartmentslist.com",
+        "zumper.com",
+        "airbnb.com",
+        "vrbo.com",
+        "maps.google.com",
+        "maps.apple.com"
+      ],
+      "reason": "The link goes to a site that is not a known rental listing service, so it may be a fake form or sign-in page.",
+      "tip": "Do not enter personal or bank details on that link. Go to the listing site directly and search for the home there."
+    },
+    {
+      "id": "name-mismatch",
+      "title": "Misspelled or mismatched name",
+      "category": "Identity",
+      "weight": 12,
+      "kind": "name-check",
+      "patterns": [],
+      "nameCheck": {
+        "flags": "",
+        "headerPatterns": [
+          "^From:\\s*([A-Z][a-z]+(?:\\s+[A-Z][a-z]+){0,2})(?=\\s|<|$)"
+        ],
+        "introPatterns": [
+          "\\b(?:[Mm]y name is|[Ii]'m|[Ii] am|[Tt]his is)\\s+([A-Z][a-z]+(?:\\s+[A-Z][a-z]+){0,2})"
+        ],
+        "signoffPatterns": [
+          "^(?:[Tt]hanks|[Tt]hank you|[Bb]est regards|[Kk]ind regards|[Rr]egards|[Ss]incerely|[Cc]heers|[Tt]ake care|[Bb]est)\\s*[,!\\-\\u2014]*\\s*([A-Z][a-z]+(?:\\s+[A-Z][a-z]+){0,2})\\s*$"
+        ],
+        "signoffLeadPatterns": [
+          "^(?:[Tt]hanks|[Tt]hank you|[Bb]est regards|[Kk]ind regards|[Rr]egards|[Ss]incerely|[Cc]heers|[Tt]ake care|[Bb]est)\\s*[,!\\-\\u2014]*\\s*$"
+        ],
+        "nextLineNamePattern": "^[A-Z][a-z]+(?:\\s+[A-Z][a-z]+){0,2}$",
+        "ignoreFirstNames": [
+          "the", "a", "an", "your", "currently", "working", "out", "overseas", "abroad",
+          "not", "very", "so", "available", "looking", "writing", "contacting", "interested",
+          "owner", "landlord", "manager", "agent", "property", "home", "house", "apartment",
+          "he", "she", "they", "we", "i", "just", "still", "here", "ready", "sorry", "happy",
+          "glad", "sure", "afraid", "unable", "able", "going", "moving", "planning", "trying",
+          "available", "now", "see", "talk", "speak", "hello", "hi", "dear", "sir", "madam"
+        ]
+      },
+      "reason": "The message uses more than one spelling or version of a name, which is common when someone pretends to be the owner.",
+      "tip": "Ask for the name on the lease and the owner's ID. Check that the same name appears on every document."
+    },
+    {
+      "id": "email-only-contact",
+      "title": "Email is the only contact",
+      "category": "Contact",
+      "weight": 8,
+      "kind": "email-only",
+      "patterns": [
+        "\\bemail (?:me )?only\\b",
+        "\\b(?:contact|reach) (?:me )?(?:by|through|via) email(?: only)?\\b",
+        "\\bno (?:phone )?calls\\b",
+        "\\b(?:don'?t|do not|can'?t|cannot) (?:call|phone|text) me\\b",
+        "\\bno phone (?:number|contact)?\\b",
+        "\\bonly (?:by|through|via) email\\b"
+      ],
+      "phonePatterns": [
+        "(?=(?:\\D*\\d){9,})\\+?\\d[\\d().\\-\\s]{8,}\\d"
+      ],
+      "reason": "The only way to reach this person is email, which makes it harder to confirm who they are.",
+      "tip": "Ask for a phone number and a live video or in-person viewing before you share documents or money."
+    },
+    {
+      "id": "free-email-address",
+      "title": "Free email address",
+      "category": "Contact",
+      "weight": 6,
+      "kind": "email-domain",
+      "patterns": [],
+      "domains": [
+        "gmail.com",
+        "googlemail.com",
+        "yahoo.com",
+        "ymail.com",
+        "hotmail.com",
+        "outlook.com",
+        "live.com",
+        "msn.com",
+        "aol.com",
+        "icloud.com",
+        "me.com",
+        "proton.me",
+        "protonmail.com",
+        "gmx.com",
+        "mail.com",
+        "yandex.com",
+        "zoho.com"
+      ],
+      "reason": "A free email address is not a scam by itself, but it is easier to create a new one than a business address.",
+      "tip": "Search the email address and the person's name. Ask for a business email or another way to confirm the owner."
+    }
+  ]
+}
